@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Магазин{% endblock %}</title>
+</head>
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="{% url 'product_list' %}">Магазин</a></li>
+            <li><a href="{% url 'recent_orders' %}">Заказы за 30 дней</a></li>
+            <li><a href="{% url 'popular_products' %}">Популярные товары</a></li>
+            <li><a href="{% url 'combined_filter' %}">Комбинированный фильтр</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <p>© 2024 Магазин</p>
+</footer>
+
+<!-- 🔥 ОБЯЗАТЕЛЬНО jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- 🔥 AJAX фильтрация (самый важный блок из лекции) -->
+<script>
+$(document).ready(function(){
+
+    $('#filter-form').on('submit', function(e){
+        e.preventDefault();
+
+        $.ajax({
+            url: "",
+            data: $(this).serialize(),
+            success: function(data){
+                $('#product-container').html(
+                    $(data).find('#product-container').html()
+                );
+            }
+        });
+    });
+
+});
+</script>
+
+</body>
+</html>
