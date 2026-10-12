@@ -40,6 +40,10 @@ def product_list(request):
     page_obj = paginator.get_page(page_number)
 
     categories = Category.objects.all()
+    if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+        return render(request, 'shop/product_partial.html', {
+            'page_obj': page_obj,
+        })    
 
     return render(request, 'shop/product_list.html', {
         'page_obj': page_obj,

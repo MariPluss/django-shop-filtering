@@ -3,8 +3,7 @@
 
 <h1>Магазин</h1>
 
-<form id="filter-form">
-
+<form id="filter-form" method="GET">
     <input type="number" name="min_price" placeholder="Мин цена">
     <input type="number" name="max_price" placeholder="Макс цена">
 
@@ -30,5 +29,27 @@
 <div id="product-container">
     {% include 'shop/product_partial.html' %}
 </div>
+
+
+<script>
+document.getElementById('filter-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const formData = new FormData(this);
+    const queryString = new URLSearchParams(formData).toString();
+
+    fetch('/?' + queryString, {
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.text())
+    .then(html => {
+        document.getElementById('product-container').innerHTML = html;
+    })
+    .catch(error => console.error('Ошибка:', error));
+});
+</script>
+
 
 {% endblock %}
